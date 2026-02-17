@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer Dashboard - Freelancer Hub</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#256af4",
+        "background-light": "#f5f6f8",
+      },
+      fontFamily: {
+        display: ["Inter", "sans-serif"]
+      }
+    }
+  }
+}
+</script>
+
+<style>
+body { font-family: 'Inter', sans-serif; }
+</style>
+
+</head>
+
+<body class="bg-background-light min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="w-64 bg-white shadow-lg p-6 space-y-6">
+
+<h2 class="text-xl font-black text-primary">Freelancer Hub</h2>
+
+<nav class="space-y-3 text-sm font-semibold">
+
+<button onclick="showSection('home')" class="block w-full text-left hover:text-primary">Home</button>
+<button onclick="showSection('profile')" class="block w-full text-left hover:text-primary">Profile</button>
+<button onclick="showSection('browse')" class="block w-full text-left hover:text-primary">Browse Jobs</button>
+<button onclick="showSection('applications')" class="block w-full text-left hover:text-primary">Applications</button>
+<button onclick="toggleNotifications()" class="block w-full text-left hover:text-primary">Notifications</button>
+<button onclick="logout()" class="block w-full text-left text-red-500 hover:text-red-700">Logout</button>
+
+</nav>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="flex-1 p-8 space-y-6">
+
+<!-- HOME SECTION -->
+<section id="home">
+<h1 class="text-2xl font-black mb-4">Dashboard Overview</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+<div class="bg-white p-6 rounded-xl shadow">
+<p class="text-gray-500 text-sm">Role</p>
+<p class="font-bold text-lg">Freelancer</p>
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow">
+<p class="text-gray-500 text-sm">Member Since</p>
+<p class="font-bold text-lg">January 2026</p>
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow">
+<p class="text-gray-500 text-sm">Status</p>
+<p class="font-bold text-green-600">Active</p>
+</div>
+
+</div>
+</section>
+
+<!-- PROFILE SECTION -->
+<section id="profile" class="hidden">
+<h1 class="text-2xl font-black mb-4">Edit Profile</h1>
+
+<div class="bg-white p-6 rounded-xl shadow space-y-4">
+
+<input type="text" placeholder="Full Name" class="w-full border p-3 rounded-lg">
+<textarea placeholder="Bio" class="w-full border p-3 rounded-lg"></textarea>
+<input type="text" placeholder="Skills (comma separated)" class="w-full border p-3 rounded-lg">
+<input type="text" placeholder="Tech Stack" class="w-full border p-3 rounded-lg">
+<input type="text" placeholder="Portfolio URL" class="w-full border p-3 rounded-lg">
+<input type="text" placeholder="LinkedIn URL" class="w-full border p-3 rounded-lg">
+<input type="number" placeholder="Hourly Rate ($)" class="w-full border p-3 rounded-lg">
+
+<button class="bg-primary text-white px-6 py-2 rounded-lg font-bold">
+Save Changes
+</button>
+
+</div>
+</section>
+
+<!-- BROWSE JOBS SECTION -->
+<section id="browse" class="hidden">
+<h1 class="text-2xl font-black mb-4">Browse Jobs</h1>
+
+<div class="grid md:grid-cols-2 gap-6">
+
+<div class="bg-white p-6 rounded-xl shadow">
+<h3 class="font-bold">Frontend Developer Needed</h3>
+<p class="text-sm text-gray-500 mb-3">React • Remote • $25/hr</p>
+<button onclick="applyJob(this)" class="bg-primary text-white px-4 py-2 rounded-lg text-sm">
+Apply
+</button>
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow">
+<h3 class="font-bold">UI/UX Designer</h3>
+<p class="text-sm text-gray-500 mb-3">Figma • Remote • $20/hr</p>
+<button onclick="applyJob(this)" class="bg-primary text-white px-4 py-2 rounded-lg text-sm">
+Apply
+</button>
+</div>
+
+</div>
+</section>
+
+<!-- APPLICATIONS SECTION -->
+<section id="applications" class="hidden">
+<h1 class="text-2xl font-black mb-4">My Applications</h1>
+
+<ul id="applicationList" class="space-y-3"></ul>
+
+</section>
+
+<!-- NOTIFICATION DROPDOWN -->
+<div id="notificationBox" class="hidden fixed top-6 right-6 bg-white shadow-xl rounded-xl p-4 w-80">
+<h3 class="font-bold mb-2">Notifications</h3>
+<ul id="notificationList" class="text-sm space-y-2">
+<li>No new notifications</li>
+</ul>
+</div>
+
+</main>
+
+<script>
+
+function showSection(sectionId) {
+  document.querySelectorAll("main section").forEach(sec => sec.classList.add("hidden"));
+  document.getElementById(sectionId).classList.remove("hidden");
+}
+
+function logout() {
+  alert("Logged out successfully!");
+  window.location.href = "index.html";
+}
+
+function applyJob(button) {
+  const jobTitle = button.parentElement.querySelector("h3").innerText;
+
+  const list = document.getElementById("applicationList");
+  const item = document.createElement("li");
+  item.className = "bg-white p-4 rounded-lg shadow flex justify-between";
+  item.innerHTML = `
+    <span>${jobTitle}</span>
+    <span class="text-blue-600 font-semibold">Applied</span>
+  `;
+
+  list.appendChild(item);
+
+  addNotification("Application submitted for " + jobTitle);
+  alert("Application Submitted!");
+}
+
+function toggleNotifications() {
+  document.getElementById("notificationBox").classList.toggle("hidden");
+}
+
+function addNotification(message) {
+  const list = document.getElementById("notificationList");
+  list.innerHTML = "";
+  const item = document.createElement("li");
+  item.textContent = message;
+  list.appendChild(item);
+}
+
+</script>
+
+</body>
+</html>

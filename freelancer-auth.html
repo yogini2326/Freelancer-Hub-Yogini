@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer Authentication - Freelancer Hub</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#256af4",
+        "background-light": "#f5f6f8",
+      },
+      fontFamily: {
+        display: ["Inter", "sans-serif"]
+      }
+    }
+  }
+}
+</script>
+
+<style>
+body { font-family: 'Inter', sans-serif; }
+</style>
+
+</head>
+
+<body class="bg-background-light min-h-screen flex items-center justify-center px-4">
+
+<div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-xl">
+
+<h2 class="text-2xl font-black text-center mb-6">
+Freelancer Access
+</h2>
+
+<!-- Toggle Buttons -->
+<div class="flex mb-6 bg-gray-100 rounded-lg overflow-hidden">
+<button id="loginTab" onclick="showLogin()" 
+class="flex-1 py-2 font-bold bg-primary text-white">
+Sign In
+</button>
+<button id="registerTab" onclick="showRegister()" 
+class="flex-1 py-2 font-bold text-primary">
+Sign Up
+</button>
+</div>
+
+<!-- LOGIN FORM -->
+<form id="loginForm" class="space-y-4">
+
+<input type="email" placeholder="Email Address"
+class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+
+<input type="password" placeholder="Password"
+class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+
+<button type="button"
+onclick="loginFreelancer()"
+class="w-full bg-primary text-white py-3 rounded-lg font-bold hover:opacity-90">
+Login
+</button>
+
+</form>
+
+<!-- REGISTER FORM -->
+<form id="registerForm" class="space-y-4 hidden">
+
+<input type="text" placeholder="Full Name"
+class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+
+<input type="email" placeholder="Email Address"
+class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+
+<input type="password" placeholder="Password"
+class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+
+<button type="button"
+onclick="registerFreelancer()"
+class="w-full bg-primary text-white py-3 rounded-lg font-bold hover:opacity-90">
+Create Account
+</button>
+
+</form>
+
+<div class="text-center mt-6">
+<button onclick="window.location.href='role.html'" 
+class="text-primary text-sm hover:underline">
+← Back to Role Selection
+</button>
+</div>
+
+</div>
+
+<script>
+function showLogin() {
+  document.getElementById("loginForm").classList.remove("hidden");
+  document.getElementById("registerForm").classList.add("hidden");
+
+  document.getElementById("loginTab").classList.add("bg-primary","text-white");
+  document.getElementById("registerTab").classList.remove("bg-primary","text-white");
+}
+
+function showRegister() {
+  document.getElementById("registerForm").classList.remove("hidden");
+  document.getElementById("loginForm").classList.add("hidden");
+
+  document.getElementById("registerTab").classList.add("bg-primary","text-white");
+  document.getElementById("loginTab").classList.remove("bg-primary","text-white");
+}
+
+function loginFreelancer() {
+  // Temporary frontend login logic
+  alert("Login Successful!");
+  window.location.href = "freelancer-dashboard.html";
+}
+
+function registerFreelancer() {
+  alert("Account Created Successfully!");
+  window.location.href = "freelancer-dashboard.html";
+}
+</script>
+
+</body>
+</html>
